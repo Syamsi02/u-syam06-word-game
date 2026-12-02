@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WORDCHAIN — link words, grow the chain</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<main class="app">
+  <header class="topbar">
+    <div class="brand">
+      <h1>WORD<span>CHAIN</span></h1>
+      <p class="tagline">Link words into a chain. Every link pays more.</p>
+    </div>
+    <div class="timer-wrap">
+      <div id="timer" class="timer">1:30</div>
+      <div class="timer-track"><div id="timerBar" class="timer-bar"></div></div>
+    </div>
+  </header>
+
+  <section class="hud">
+    <div class="stat"><span class="stat-label">Score</span><span id="score" class="stat-value">0</span></div>
+    <div class="stat"><span class="stat-label">Chain</span><span id="chain" class="stat-value">x1</span></div>
+    <div class="stat"><span class="stat-label">Words</span><span id="words" class="stat-value">0</span></div>
+    <div class="stat wide"><span class="stat-label">Chain rule</span><span id="nextLetter" class="stat-text">First word: any word of 3+ letters</span></div>
+  </section>
+
+  <section class="play-area">
+    <div id="board" class="board" aria-label="Letter board"></div>
+    <aside class="side">
+      <div class="word-box">
+        <span class="word-label">Your word</span>
+        <span id="currentWord" class="current-word">—</span>
+      </div>
+      <div class="actions">
+        <button id="submit" class="btn primary" type="button">Submit ↵</button>
+        <button id="clear" class="btn" type="button">Clear ⌫</button>
+        <button id="hint" class="btn" type="button">Hint −5s (H)</button>
+        <button id="shuffle" class="btn" type="button">Shuffle board</button>
+      </div>
+      <p id="feedback" class="feedback info">Tap adjacent tiles to spell a word.</p>
+      <h2 class="played-title">Words played</h2>
+      <ul id="playedList" class="played-list"></ul>
+    </aside>
+  </section>
+
+  <footer class="foot">
+    <button id="howToPlay" class="btn ghost" type="button">How to play</button>
+    <p class="hint-line">Click tiles or use the keyboard: Enter submits, Backspace clears, H hints.</p>
+  </footer>
+
+  <div id="howTo" class="overlay">
+    <div class="panel">
+      <h2>How to play WORDCHAIN</h2>
+      <ol class="rules">
+        <li><b>Spell words</b> by tapping adjacent tiles — up, down, sideways or diagonal. No tile twice in one word. Words need at least 3 letters and must be in the word list.</li>
+        <li><b>The twist: the chain.</b> After your first word, every next word must <b>start with the last letter</b> of the word before it. Stone → Eagle → Elephant… each link raises your multiplier: word 2 pays double, word 3 triple, and so on.</li>
+        <li><b>Rare letters pay more.</b> J, Q, X and Z are worth 4 points a tile; K, F, V, W, Y and B are worth 2; the rest are worth 1.</li>
+        <li><b>90 seconds.</b> Find as many chained words as you can before the clock runs out. A hint costs 5 seconds; shuffling the board is free but keeps your chain.</li>
+      </ol>
+      <p class="rules-note">A fresh twist on wordplay: it is not enough to spot words — you have to spot the <i>next</i> word while the chain is still hot.</p>
+      <button id="startButton" class="btn primary big" type="button">Start playing</button>
+      <button id="closeHowTo" class="btn ghost" type="button">Close</button>
+    </div>
+  </div>
+
+  <div id="endScreen" class="overlay hidden">
+    <div class="panel">
+      <h2>Time’s up!</h2>
+      <div class="final-grid">
+        <div class="final-stat"><span class="stat-label">Final score</span><span id="finalScore" class="stat-value big">0</span></div>
+        <div class="final-stat"><span class="stat-label">Words found</span><span id="finalWords" class="stat-value">0</span></div>
+        <div class="final-stat"><span class="stat-label">Longest chain</span><span id="finalChain" class="stat-value">0</span></div>
+        <div class="final-stat"><span class="stat-label">Best word</span><span id="finalBest" class="stat-value">—</span></div>
+      </div>
+      <p class="rules-note">Every word you found is still in the list beside the board. Beat this score — the board is new every round.</p>
+      <button id="playAgain" class="btn primary big" type="button">Play again</button>
+    </div>
+  </div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
